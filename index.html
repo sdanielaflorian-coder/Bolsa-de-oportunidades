@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bolsa de Oportunidades – Haz Match con tu Futuro</title>
+<meta name="description" content="Encuentra oportunidades en educación, emprendimiento y trabajo en un solo lugar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Roboto',sans-serif;background:#F4F6F7;color:#34495E;-webkit-font-smoothing:antialiased}
+:root{
+  --verde:#2ECC71;--verde-dark:#27AE60;--verde-light:#EAFAF1;
+  --gris-claro:#F4F6F7;--gris-oscuro:#34495E;--gris-medio:#7F8C8D;
+  --blanco:#fff;--shadow-card:0 4px 20px rgba(0,0,0,.07);
+  --shadow-hover:0 10px 40px rgba(46,204,113,.18);
+  --radius-xl:1.25rem;--radius-2xl:1.5rem;
+}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+img{max-width:100%;display:block}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--gris-claro)}
+::-webkit-scrollbar-thumb{background:var(--verde);border-radius:3px}
+
+/* ── TYPOGRAPHY ── */
+h1,h2,h3,h4,h5,.poppins{font-family:'Poppins',sans-serif}
+
+/* ── LAYOUT ── */
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.section{padding:56px 0}
+.section-white{background:#fff}
+.section-gray{background:var(--gris-claro)}
+.section-dark{background:var(--gris-oscuro)}
+
+/* ── BUTTONS ── */
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--verde);color:#fff;font-family:'Poppins',sans-serif;
+  font-weight:600;font-size:14px;padding:12px 24px;border-radius:14px;
+  transition:all .25s;box-shadow:0 4px 16px rgba(46,204,113,.3)
+}
+.btn-primary:hover{background:var(--verde-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(46,204,113,.4)}
+.btn-primary:active{transform:translateY(0)}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#fff;color:var(--gris-oscuro);font-family:'Poppins',sans-serif;
+  font-weight:600;font-size:14px;padding:12px 24px;border-radius:14px;
+  border:2px solid var(--gris-oscuro);transition:all .25s
+}
+.btn-secondary:hover{border-color:var(--verde);color:var(--verde);transform:translateY(-2px)}
+.btn-outline-green{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:var(--verde);font-family:'Poppins',sans-serif;
+  font-weight:600;font-size:13px;padding:8px 18px;border-radius:12px;
+  border:2px solid var(--verde);transition:all .25s
+}
+.btn-outline-green:hover{background:var(--verde);color:#fff}
+
+/* ── HEADER ── */
+.header{
+  position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);
+  backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.06);
+  padding:0;
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{
+  width:38px;height:38px;background:var(--verde);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;transition:transform .2s
+}
+.logo:hover .logo-icon{transform:scale(1.05)}
+.logo-text{line-height:1.2}
+.logo-text .l1{font-family:'Poppins',sans-serif;font-weight:700;font-size:13px;color:var(--gris-oscuro)}
+.logo-text .l2{font-family:'Poppins',sans-serif;font-weight:700;font-size:13px;color:var(--verde)}
+nav{display:flex;align-items:center;gap:2px}
+nav a{
+  font-family:'Poppins',sans-serif;font-weight:500;font-size:13px;
+  padding:7px 14px;border-radius:10px;color:var(--gris-oscuro);
+  transition:all .2s;cursor:pointer
+}
+nav a:hover,nav a.active{background:var(--verde-light);color:var(--verde)}
+.header-cta{display:flex;align-items:center;gap:10px}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:8px;cursor:pointer}
+.hamburger span{width:22px;height:2px;background:var(--gris-oscuro);border-radius:2px;transition:all .3s}
+.mobile-nav{
+  display:none;position:absolute;top:64px;left:0;right:0;
+  background:#fff;border-bottom:1px solid rgba(0,0,0,.06);
+  padding:12px 24px 16px;flex-direction:column;gap:4px
+}
+.mobile-nav.open{display:flex}
+.mobile-nav a{
+  font-family:'Poppins',sans-serif;font-weight:500;font-size:14px;
+  padding:10px 14px;border-radius:10px;color:var(--gris-oscuro);transition:all .2s
+}
+.mobile-nav a:hover{background:var(--verde-light);color:var(--verde)}
+.mobile-nav .btn-primary{margin-top:8px;justify-content:center}
+
+/* ── PAGE SYSTEM ── */
+.page{display:none}
+.page.active{display:block}
+
+/* ── HERO ── */
+.hero{background:#fff;padding:64px 0 72px;overflow:hidden;position:relative}
+.hero-blob1{
+  position:absolute;width:480px;height:480px;
+  background:radial-gradient(circle,rgba(46,204,113,.07) 0%,transparent 70%);
+  top:-100px;right:-80px;pointer-events:none;border-radius:50%
+}
+.hero-blob2{
+  position:absolute;width:300px;height:300px;
+  background:radial-gradient(circle,rgba(52,152,219,.05) 0%,transparent 70%);
+  bottom:-50px;left:-60px;pointer-events:none;border-radius:50%
+}
+.hero-inner{display:grid;grid-template-columns:1fr 420px;gap:48px;align-items:center}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--verde-light);color:var(--verde);font-family:'Poppins',sans-serif;
+  font-weight:600;font-size:11px;padding:6px 14px;border-radius:20px;margin-bottom:20px;
+  animation:fadeUp .6s ease .1s both
+}
+.hero h1{
+  font-family:'Poppins',sans-serif;font-weight:800;
+  font-size:clamp(2rem,4vw,3.2rem);line-height:1.15;
+  color:var(--gris-oscuro);margin-bottom:10px;
+  animation:fadeUp .6s ease .2s both
+}
+.hero h1 .verde{color:var(--verde);position:relative}
+.hero h1 .verde::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;height:3px;
+  background:var(--verde);border-radius:2px;opacity:.5
+}
+.hero-subtitle{font-family:'Poppins',sans-serif;font-weight:600;font-size:20px;color:var(--gris-medio);margin-bottom:14px;animation:fadeUp .6s ease .3s both}
+.hero-desc{font-size:15px;color:var(--gris-medio);line-height:1.75;max-width:460px;margin-bottom:28px;animation:fadeUp .6s ease .4s both}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px;animation:fadeUp .6s ease .5s both}
+.hero-stats{display:flex;flex-wrap:wrap;gap:24px;animation:fadeUp .6s ease .6s both}
+.stat-item{display:flex;align-items:center;gap:10px}
+.stat-icon{width:34px;height:34px;background:var(--verde-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.stat-val{font-family:'Poppins',sans-serif;font-weight:700;font-size:14px;color:var(--gris-oscuro);line-height:1}
+.stat-lbl{font-size:11px;color:#aaa;line-height:1;margin-top:3px}
+
+/* HERO VISUAL */
+.hero-visual{position:relative;height:320px;display:flex;align-items:center;justify-content:center}
+.hero-center-circle{
+  width:140px;height:140px;background:var(--verde);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 20px 60px rgba(46,204,113,.35);
+  font-size:60px;
+  animation:float 4s ease-in-out infinite
+}
+.float-chip{
+  position:absolute;background:#fff;border-radius:14px;
+  box-shadow:0 4px 20px rgba(0,0,0,.1);padding:10px 16px;
+  font-family:'Poppins',sans-serif;min-width:120px
+}
+.float-chip .chip-score{font-weight:700;font-size:13px;color:var(--verde)}
+.float-chip .chip-name{font-size:11px;color:#aaa}
+.chip-1{top:8%;left:50%;transform:translateX(-50%);animation:float 4s ease-in-out 0s infinite}
+.chip-2{top:50%;left:2%;transform:translateY(-50%);animation:float 4s ease-in-out .5s infinite}
+.chip-3{bottom:8%;right:2%;animation:float 4s ease-in-out 1s infinite}
+
+/* ── CATEGORIES ── */
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cat-card{
+  background:#fff;border-radius:var(--radius-2xl);border:2px solid transparent;
+  padding:24px;cursor:pointer;transition:all .25s;
+  box-shadow:var(--shadow-card)
+}
+.cat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--verde)}
+.cat-icon-wrap{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:22px;transition:transform .2s}
+.cat-card:hover .cat-icon-wrap{transform:scale(1.1)}
+.cat-icon-wrap.edu{background:#EFF8FF;color:#2980B9}
+.cat-icon-wrap.emp{background:#FFF8E7;color:#D68910}
+.cat-icon-wrap.tra{background:var(--verde-light);color:var(--verde-dark)}
+.cat-name{font-family:'Poppins',sans-serif;font-weight:700;font-size:16px;color:var(--gris-oscuro);margin-bottom:4px}
+.cat-desc{font-size:13px;color:var(--gris-medio);margin-bottom:14px;line-height:1.5}
+.cat-footer{display:flex;align-items:center;justify-content:space-between}
+.cat-count{font-family:'Poppins',sans-serif;font-weight:600;font-size:13px;color:var(--verde)}
+
+/* ── SECTION HEADER ── */
+.sec-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:28px}
+.sec-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:22px;color:var(--gris-oscuro);display:flex;align-items:center;gap:8px}
+.sec-sub{font-size:13px;color:#aaa;margin-top:4px}
+.see-all{font-family:'Poppins',sans-serif;font-weight:600;font-size:13px;color:var(--verde);display:flex;align-items:center;gap:4px;cursor:pointer;transition:color .2s;white-space:nowrap}
+.see-all:hover{color:var(--verde-dark)}
+
+/* ── OPP CARDS ── */
+.opp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.opp-card{
+  background:#fff;border-radius:var(--radius-2xl);padding:20px;
+  box-shadow:var(--shadow-card);transition:all .25s;cursor:pointer
+}
+.opp-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.opp-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.opp-left{flex:1;min-width:0}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.badge{font-family:'Poppins',sans-serif;font-weight:600;font-size:10px;padding:3px 10px;border-radius:20px}
+.badge.edu{background:#EFF8FF;color:#2980B9}
+.badge.emp{background:#FFF8E7;color:#D68910}
+.badge.tra{background:var(--verde-light);color:var(--verde-dark)}
+.badge.urg{background:#FDEDEC;color:#E74C3C;display:flex;align-items:center;gap:3px}
+.opp-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:13px;color:var(--gris-oscuro);line-height:1.4}
+.opp-org{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gris-medio);margin-bottom:10px}
+.opp-desc{font-size:12px;color:#888;line-height:1.6;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.opp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tag{font-size:11px;background:var(--gris-claro);color:var(--gris-medio);padding:3px 9px;border-radius:6px}
+.opp-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f0f0f0;padding-top:10px}
+.opp-date{display:flex;align-items:center;gap:5px;font-size:11px;color:#aaa}
+.opp-date.urg{color:#E74C3C;font-weight:600}
+.ver-btn{font-family:'Poppins',sans-serif;font-weight:600;font-size:12px;color:var(--verde);display:flex;align-items:center;gap:4px;transition:gap .2s}
+.ver-btn:hover{gap:6px}
+
+/* MATCH RING */
+.match-ring-wrap{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+.match-lbl{font-size:10px;color:#aaa;font-family:'Poppins',sans-serif}
+
+/* ── BUSCAR PAGE ── */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{
+  display:flex;align-items:center;gap:6px;font-family:'Poppins',sans-serif;
+  font-weight:600;font-size:12px;padding:9px 16px;border-radius:12px;
+  border:2px solid transparent;background:#fff;color:var(--gris-oscuro);
+  transition:all .2s;cursor:pointer
+}
+.tab.active{background:var(--verde);color:#fff;border-color:var(--verde)}
+.tab:hover:not(.active){border-color:var(--verde);color:var(--verde)}
+.search-row{display:flex;gap:10px;margin-bottom:14px}
+.search-wrap{
+  flex:1;display:flex;align-items:center;gap:10px;
+  background:#fff;border-radius:14px;border:1.5px solid #e8e8e8;
+  padding:0 16px;height:46px;transition:border-color .2s
+}
+.search-wrap:focus-within{border-color:var(--verde)}
+.search-wrap input{
+  flex:1;border:none;outline:none;font-family:'Roboto',sans-serif;
+  font-size:13px;color:var(--gris-oscuro);background:transparent
+}
+.search-wrap input::placeholder{color:#bbb}
+.filter-btn{
+  display:flex;align-items:center;gap:6px;font-family:'Poppins',sans-serif;
+  font-weight:600;font-size:12px;padding:0 16px;height:46px;
+  background:#fff;border:1.5px solid #e8e8e8;border-radius:14px;
+  transition:all .2s;white-space:nowrap
+}
+.filter-btn:hover{border-color:var(--verde);color:var(--verde)}
+.filter-btn.active-sort{background:var(--verde);color:#fff;border-color:var(--verde)}
+.result-info{font-size:12px;color:#aaa;margin-bottom:16px}
+.result-info strong{color:var(--gris-oscuro)}
+.empty-state{
+  background:#fff;border-radius:var(--radius-2xl);padding:60px 20px;
+  text-align:center;box-shadow:var(--shadow-card)
+}
+.empty-icon{width:64px;height:64px;background:var(--gris-claro);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 16px}
+.empty-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:17px;margin-bottom:6px}
+.empty-sub{font-size:13px;color:#aaa;margin-bottom:20px}
+
+/* ── DETALLE PAGE ── */
+.detail-layout{display:grid;grid-template-columns:1fr 260px;gap:20px;align-items:start}
+.detail-card{background:#fff;border-radius:var(--radius-2xl);padding:24px;box-shadow:var(--shadow-card);margin-bottom:16px}
+.req-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.req-item{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#555;line-height:1.6}
+.req-dot{width:8px;height:8px;background:var(--verde);border-radius:50%;flex-shrink:0;margin-top:6px}
+.skill-chip{background:var(--verde-light);color:var(--verde-dark);font-family:'Poppins',sans-serif;font-weight:600;font-size:12px;padding:6px 14px;border-radius:10px}
+.sidebar-card{background:#fff;border-radius:var(--radius-2xl);padding:22px;box-shadow:var(--shadow-card);position:sticky;top:76px}
+.urgent-alert{background:#FDEDEC;border:1px solid #F9C0BE;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:8px;font-size:12px;color:#E74C3C;margin-bottom:14px}
+
+/* PODCAST CARD */
+.podcast-card{background:var(--gris-oscuro);border-radius:var(--radius-2xl);padding:24px;color:#fff;margin-bottom:16px}
+.podcast-eyebrow{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.podcast-eyebrow span{font-family:'Poppins',sans-serif;font-weight:600;font-size:11px;color:var(--verde);text-transform:uppercase;letter-spacing:.6px}
+.podcast-title-main{font-family:'Poppins',sans-serif;font-weight:700;font-size:18px;margin-bottom:4px}
+.podcast-ep-title{font-family:'Poppins',sans-serif;font-weight:600;font-size:14px;color:var(--verde);margin-bottom:10px}
+.podcast-desc{font-size:13px;color:#bdc3c7;line-height:1.7;margin-bottom:16px}
+.podcast-player{background:rgba(0,0,0,.3);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.play-btn{width:42px;height:42px;background:var(--verde);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;flex-shrink:0;transition:background .2s}
+.play-btn:hover{background:var(--verde-dark)}
+.progress-wrap{flex:1}
+.progress-track{background:rgba(255,255,255,.15);border-radius:4px;height:4px;margin-bottom:8px;cursor:pointer}
+.progress-fill{width:33%;background:var(--verde);height:4px;border-radius:4px}
+.progress-times{display:flex;justify-content:space-between;font-size:10px;color:#7F8C8D}
+.podcast-skills-wrap{display:flex;flex-wrap:wrap;gap:6px}
+.podcast-skill{background:rgba(255,255,255,.1);color:#fff;font-size:11px;padding:5px 12px;border-radius:8px}
+
+/* ── FORM / COMPARTIR ── */
+.form-wrap{max-width:700px;margin:0 auto;padding:40px 0 56px}
+.form-header{text-align:center;margin-bottom:36px}
+.form-hero-icon{width:64px;height:64px;background:var(--verde);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 18px;box-shadow:0 12px 32px rgba(46,204,113,.3);animation:float 3s ease-in-out infinite}
+.form-card{background:#fff;border-radius:var(--radius-2xl);padding:32px;box-shadow:var(--shadow-card)}
+.form-group{margin-bottom:20px}
+.form-label{display:block;font-family:'Poppins',sans-serif;font-weight:600;font-size:12px;color:var(--gris-oscuro);margin-bottom:7px}
+.form-input,.form-textarea,.form-select{
+  width:100%;padding:11px 16px;border-radius:12px;
+  border:1.5px solid #e8e8e8;font-family:'Roboto',sans-serif;
+  font-size:13px;color:var(--gris-oscuro);background:#fff;
+  transition:all .2s;outline:none
+}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--verde);box-shadow:0 0 0 3px rgba(46,204,113,.1)}
+.form-textarea{resize:vertical;height:100px}
+.form-2col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cat-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cat-btn-opt{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:14px 8px;border-radius:14px;border:2px solid #e8e8e8;
+  background:#fff;font-family:'Poppins',sans-serif;font-weight:600;font-size:12px;
+  color:var(--gris-medio);cursor:pointer;transition:all .2s
+}
+.cat-btn-opt:hover{border-color:var(--verde);color:var(--verde)}
+.cat-btn-opt.selected{border-color:var(--verde);background:var(--verde-light);color:var(--verde-dark)}
+.cat-btn-opt .cat-emoji{font-size:20px}
+.form-error{color:#E74C3C;font-size:12px;margin-bottom:12px;display:none;padding:8px 12px;background:#FDEDEC;border-radius:8px}
+
+/* SUCCESS STATE */
+.success-wrap{text-align:center;padding:48px 20px}
+.success-icon{width:80px;height:80px;background:var(--verde-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 22px;animation:float 3s ease-in-out infinite}
+.success-title{font-family:'Poppins',sans-serif;font-weight:800;font-size:24px;color:var(--gris-oscuro);margin-bottom:10px}
+.success-sub{font-size:14px;color:#555;line-height:1.7;margin-bottom:6px}
+.success-note{font-size:12px;color:#aaa;line-height:1.7;margin-bottom:28px}
+.success-btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+
+/* ── FOOTER ── */
+.footer{background:var(--gris-oscuro);color:#fff;padding:48px 0 24px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:36px}
+.footer-slogan{font-size:13px;color:#bdc3c7;margin-top:10px;line-height:1.7;max-width:320px}
+.footer-tagline{font-family:'Poppins',sans-serif;font-style:italic;font-size:13px;color:var(--verde);margin-top:8px}
+.social-row{display:flex;gap:8px;margin-top:18px}
+.social-btn{width:36px;height:36px;background:rgba(255,255,255,.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer;transition:background .2s}
+.social-btn:hover{background:var(--verde)}
+.footer-col h4{font-family:'Poppins',sans-serif;font-weight:600;font-size:11px;color:var(--verde);text-transform:uppercase;letter-spacing:.6px;margin-bottom:14px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-links li a,.footer-links li span{font-size:13px;color:#bdc3c7;cursor:pointer;transition:color .2s}
+.footer-links li a:hover,.footer-links li span:hover{color:var(--verde)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.footer-bottom p{font-size:12px;color:#7F8C8D}
+
+/* ── CTA BANNER ── */
+.cta-banner{padding:56px 0;background:var(--gris-oscuro)}
+.cta-inner{text-align:center;max-width:560px;margin:0 auto}
+.cta-icon{width:60px;height:60px;background:var(--verde);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 18px;animation:float 3s ease-in-out infinite;box-shadow:0 12px 32px rgba(46,204,113,.3)}
+.cta-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:24px;color:#fff;margin-bottom:10px}
+.cta-sub{font-size:14px;color:#bdc3c7;line-height:1.7;margin-bottom:24px}
+
+/* ── BACK LINK ── */
+.back-link{display:inline-flex;align-items:center;gap:6px;font-family:'Poppins',sans-serif;font-weight:500;font-size:13px;color:var(--gris-medio);margin-bottom:22px;cursor:pointer;transition:color .2s}
+.back-link:hover{color:var(--verde)}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero-inner,.detail-layout{grid-template-columns:1fr}
+  .hero-visual{height:220px;display:none}
+  .cat-grid,.opp-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-grid>:first-child{grid-column:1/-1}
+}
+@media(max-width:640px){
+  .cat-grid,.opp-grid{grid-template-columns:1fr}
+  .form-2col{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  nav,.header-cta{display:none}
+  .hamburger{display:flex}
+  .hero h1{font-size:1.9rem}
+  .hero-btns{flex-direction:column}
+  .hero-btns .btn-primary,.hero-btns .btn-secondary{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="logo" onclick="showPage('home')">
+      <div class="logo-icon">⚡</div>
+      <div class="logo-text"><p class="l1">Bolsa de</p><p class="l2">Oportunidades</p></div>
+    </a>
+    <nav>
+      <a onclick="showPage('home')" class="active" id="nav-home">Inicio</a>
+      <a onclick="showPage('buscar')" id="nav-buscar">Buscar Oportunidades</a>
+      <a onclick="showPage('compartir')" id="nav-compartir">Compartir</a>
+    </nav>
+    <div class="header-cta">
+      <button class="btn-primary" onclick="showPage('buscar')" style="padding:9px 20px;font-size:13px">Explorar</button>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <a onclick="showPage('home');toggleMenu()">Inicio</a>
+    <a onclick="showPage('buscar');toggleMenu()">Buscar Oportunidades</a>
+    <a onclick="showPage('compartir');toggleMenu()">Compartir</a>
+    <button class="btn-primary" onclick="showPage('buscar');toggleMenu()">Explorar Oportunidades</button>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════════════════
+     HOME PAGE
+════════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-blob1"></div>
+    <div class="hero-blob2"></div>
+    <div class="wrap">
+      <div class="hero-inner">
+        <div>
+          <div class="hero-badge">⚡ La plataforma de oportunidades para jóvenes colombianos</div>
+          <h1>Bolsa de <span class="verde">Oportunidades</span></h1>
+          <p class="hero-subtitle">Haz Match con tu Futuro</p>
+          <p class="hero-desc">Encuentra oportunidades en educación, emprendimiento y trabajo en un solo lugar. Tu próximo gran paso está aquí.</p>
+          <div class="hero-btns">
+            <button class="btn-primary" onclick="showPage('buscar')" style="font-size:15px;padding:14px 26px">🔍 Buscar Oportunidades</button>
+            <button class="btn-secondary" onclick="showPage('compartir')" style="font-size:15px;padding:14px 26px">📤 Compartir Oportunidades</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-icon">📈</div>
+              <div><div class="stat-val">200+</div><div class="stat-lbl">Oportunidades activas</div></div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">👥</div>
+              <div><div class="stat-val">12K+</div><div class="stat-lbl">Jóvenes beneficiados</div></div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">⭐</div>
+              <div><div class="stat-val">80+</div><div class="stat-lbl">Organizaciones aliadas</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-center-circle">⚡</div>
+          <div class="float-chip chip-1"><div class="chip-score">92% Match</div><div class="chip-name">Beca Sabana</div></div>
+          <div class="float-chip chip-2"><div class="chip-score">87% Match</div><div class="chip-name">Fondo SENA</div></div>
+          <div class="float-chip chip-3"><div class="chip-score">95% Match</div><div class="chip-name">Bancolombia</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORÍAS -->
+  <section class="section section-gray">
+    <div class="wrap">
+      <div style="text-align:center;margin-bottom:36px">
+        <h2 class="poppins" style="font-size:26px;font-weight:700;color:var(--gris-oscuro);margin-bottom:6px">Explora por categoría</h2>
+        <p style="color:var(--gris-medio);font-size:14px">Elige el área que más te interesa</p>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card" onclick="filterAndGo('Educación')">
+          <div class="cat-icon-wrap edu">📚</div>
+          <div class="cat-name">Educación</div>
+          <div class="cat-desc">Becas, cursos y universidades</div>
+          <div class="cat-footer">
+            <span class="cat-count" id="cat-count-edu">3 oportunidades</span>
+            <span style="color:var(--verde);font-size:18px">→</span>
+          </div>
+        </div>
+        <div class="cat-card" onclick="filterAndGo('Emprendimiento')">
+          <div class="cat-icon-wrap emp">💡</div>
+          <div class="cat-name">Emprendimiento</div>
+          <div class="cat-desc">Fondos, mentorías y capacitaciones</div>
+          <div class="cat-footer">
+            <span class="cat-count" id="cat-count-emp">3 oportunidades</span>
+            <span style="color:var(--verde);font-size:18px">→</span>
+          </div>
+        </div>
+        <div class="cat-card" onclick="filterAndGo('Trabajo')">
+          <div class="cat-icon-wrap tra">💼</div>
+          <div class="cat-name">Trabajo</div>
+          <div class="cat-desc">Vacantes, prácticas y pasantías</div>
+          <div class="cat-footer">
+            <span class="cat-count" id="cat-count-tra">2 oportunidades</span>
+            <span style="color:var(--verde);font-size:18px">→</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÁS POPULARES -->
+  <section class="section section-white">
+    <div class="wrap">
+      <div class="sec-hdr">
+        <div>
+          <div class="sec-title">⭐ Más Populares</div>
+          <p class="sec-sub">Las oportunidades más vistas esta semana</p>
+        </div>
+        <a class="see-all" onclick="showPage('buscar')">Ver todas →</a>
+      </div>
+      <div class="opp-grid" id="grid-featured"></div>
+    </div>
+  </section>
+
+  <!-- PRÓXIMAS A VENCER -->
+  <section class="section section-gray">
+    <div class="wrap">
+      <div class="sec-hdr">
+        <div>
+          <div class="sec-title">🕐 Próximas a Vencer</div>
+          <p class="sec-sub">¡No dejes pasar estas oportunidades!</p>
+        </div>
+        <a class="see-all" onclick="showPage('buscar')">Ver todas →</a>
+      </div>
+      <div class="opp-grid" id="grid-expiring"></div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <div class="wrap">
+      <div class="cta-inner">
+        <div class="cta-icon">📤</div>
+        <h2 class="cta-title">¿Conoces una oportunidad increíble?</h2>
+        <p class="cta-sub">Compártela con la comunidad y ayuda a otros jóvenes a hacer match con su futuro.</p>
+        <button class="btn-primary" onclick="showPage('compartir')" style="font-size:15px;padding:14px 28px">📤 Compartir una Oportunidad</button>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /home -->
+
+<!-- ════════════════════════════════════════════════
+     BUSCAR PAGE
+════════════════════════════════════════════════ -->
+<div id="page-buscar" class="page">
+  <div class="wrap" style="padding-top:36px;padding-bottom:56px">
+    <h1 style="font-size:30px;font-weight:800;margin-bottom:6px">Buscar Oportunidades</h1>
+    <p style="color:var(--gris-medio);font-size:14px;margin-bottom:28px">Encuentra la oportunidad perfecta para tu perfil y metas</p>
+
+    <div class="tabs">
+      <button class="tab active" onclick="filterCat('Todas',this)" id="tab-todas">🔲 Todas</button>
+      <button class="tab" onclick="filterCat('Educación',this)" id="tab-edu">📚 Educación</button>
+      <button class="tab" onclick="filterCat('Emprendimiento',this)" id="tab-emp">💡 Emprendimiento</button>
+      <button class="tab" onclick="filterCat('Trabajo',this)" id="tab-tra">💼 Trabajo</button>
+    </div>
+
+    <div class="search-row">
+      <div class="search-wrap">
+        <span style="font-size:16px">🔍</span>
+        <input type="text" id="search-input" placeholder="Buscar por título, organización, habilidad..." oninput="renderBuscar()">
+        <button onclick="clearSearch()" id="clear-btn" style="font-size:16px;color:#bbb;display:none">✕</button>
+      </div>
+      <button class="filter-btn" onclick="cycleSort()" id="sort-btn">
+        ⚙ <span id="sort-label">Mayor Match</span>
+      </button>
+    </div>
+
+    <p class="result-info" id="result-info"></p>
+    <div class="opp-grid" id="grid-buscar"></div>
+    <div id="empty-state" class="empty-state" style="display:none">
+      <div class="empty-icon">🔍</div>
+      <div class="empty-title">Sin resultados</div>
+      <p class="empty-sub">Intenta con otros términos o cambia la categoría</p>
+      <button class="btn-primary" onclick="resetFilters()">Ver todas las oportunidades</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     DETALLE PAGE
+════════════════════════════════════════════════ -->
+<div id="page-detalle" class="page">
+  <div class="wrap" style="padding-top:28px;padding-bottom:56px">
+    <a class="back-link" onclick="showPage('buscar')">← Volver a oportunidades</a>
+    <div class="detail-layout" id="detalle-content"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     COMPARTIR PAGE
+════════════════════════════════════════════════ -->
+<div id="page-compartir" class="page">
+  <div class="wrap">
+    <div class="form-wrap">
+      <div class="form-header">
+        <div class="form-hero-icon">📤</div>
+        <h1 style="font-size:28px;font-weight:800;margin-bottom:8px">Compartir Oportunidad</h1>
+        <p style="color:var(--gris-medio);font-size:14px;max-width:440px;margin:0 auto">Ayuda a la comunidad compartiendo una beca, fondo o vacante. ¡Tu aporte puede cambiar la vida de alguien!</p>
+      </div>
+      <div class="form-card" id="form-container">
+        <div class="form-group">
+          <label class="form-label">Nombre de la oportunidad *</label>
+          <input type="text" class="form-input" id="f-nombre" placeholder="Ej: Beca Full-Stack SENA 2024">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Organización *</label>
+          <input type="text" class="form-input" id="f-org" placeholder="Ej: SENA, MinTIC, Bancolombia...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Categoría *</label>
+          <div class="cat-btns">
+            <button type="button" class="cat-btn-opt" id="cb-edu" onclick="selCat('Educación')">
+              <span class="cat-emoji">📚</span>Educación
+            </button>
+            <button type="button" class="cat-btn-opt" id="cb-emp" onclick="selCat('Emprendimiento')">
+              <span class="cat-emoji">💡</span>Emprendimiento
+            </button>
+            <button type="button" class="cat-btn-opt" id="cb-tra" onclick="selCat('Trabajo')">
+              <span class="cat-emoji">💼</span>Trabajo
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Descripción *</label>
+          <textarea class="form-textarea" id="f-desc" placeholder="Describe de qué trata la oportunidad, a quién va dirigida y qué beneficios ofrece..."></textarea>
+        </div>
+        <div class="form-2col">
+          <div class="form-group">
+            <label class="form-label">Enlace oficial *</label>
+            <input type="url" class="form-input" id="f-link" placeholder="https://...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Fecha límite *</label>
+            <input type="date" class="form-input" id="f-fecha">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Habilidades recomendadas <span style="color:#aaa;font-weight:400">(opcional)</span></label>
+          <input type="text" class="form-input" id="f-skills" placeholder="Ej: Liderazgo, Excel, Inglés, Programación...">
+          <p style="margin-top:5px;font-size:11px;color:#aaa">Separa las habilidades con comas</p>
+        </div>
+        <p class="form-error" id="form-error"></p>
+        <button class="btn-primary" onclick="submitForm()" style="width:100%;justify-content:center;padding:14px;font-size:15px">
+          📤 Compartir Oportunidad
+        </button>
+        <p style="text-align:center;font-size:11px;color:#aaa;margin-top:14px">Al compartir, confirmas que la información es verídica. Nuestro equipo la revisará antes de publicarla.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" onclick="showPage('home')" style="margin-bottom:12px;display:inline-flex">
+          <div class="logo-icon">⚡</div>
+          <div class="logo-text"><p class="l1" style="color:#fff">Bolsa de</p><p class="l2">Oportunidades</p></div>
+        </a>
+        <p class="footer-slogan">La oportunidad que buscas, en el lugar donde estás.</p>
+        <p class="footer-tagline">"Haz Match con tu Futuro"</p>
+        <div class="social-row">
+          <div class="social-btn" title="Instagram">📷</div>
+          <div class="social-btn" title="Twitter">🐦</div>
+          <div class="social-btn" title="LinkedIn">💼</div>
+          <div class="social-btn" title="YouTube">▶️</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explorar</h4>
+        <ul class="footer-links">
+          <li><span onclick="filterAndGo('Educación')">Educación</span></li>
+          <li><span onclick="filterAndGo('Emprendimiento')">Emprendimiento</span></li>
+          <li><span onclick="filterAndGo('Trabajo')">Trabajo</span></li>
+          <li><span onclick="showPage('compartir')">Compartir Oportunidad</span></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Podcast</h4>
+        <p style="font-size:13px;color:#bdc3c7;margin-bottom:8px;font-family:'Poppins',sans-serif;font-weight:600">El Eco del Talento</p>
+        <p style="font-size:12px;color:#7F8C8D;line-height:1.6">Episodios para prepararte y lanzar tu carrera o empresa con todo.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Bolsa de Oportunidades. Todos los derechos reservados.</p>
+      <p>Hecho con 💚 para jóvenes Colombia</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── DATA ── */
+const OPPS = [
+  {id:'beca-sabana',title:'Beca Universidad de La Sabana',org:'Univ. de La Sabana',cat:'Educación',
+   desc:'Becas de mérito académico para estudiantes de pregrado con alto rendimiento. Cubre hasta el 50% del valor de la matrícula y está dirigida a jóvenes con vocación de servicio y excelencia académica.',
+   req:['Promedio académico igual o superior a 4.0','Carta de motivación personal','Dos cartas de recomendación','Certificado de ingresos familiares','Hoja de vida académica actualizada','Ser colombiano o residente legal'],
+   deadline:'2024-08-15',link:'https://www.unisabana.edu.co/becas',score:92,
+   tags:['Beca','Pregrado','Mérito'],skills:['Liderazgo','Investigación','Comunicación'],
+   featured:true,days:18},
+  {id:'fondo-sena',title:'Fondo Emprender SENA',org:'SENA',cat:'Emprendimiento',
+   desc:'Fondo de capital semilla que busca financiar iniciativas empresariales de aprendices, practicantes universitarios o profesionales. Los proyectos seleccionados pueden recibir hasta 180 SMMLV sin necesidad de reembolso.',
+   req:['Ser aprendiz SENA, egresado o profesional','Plan de negocio estructurado','Equipo de trabajo comprometido','Registro en la plataforma Emprender','Propuesta de impacto social o ambiental'],
+   deadline:'2024-09-01',link:'https://www.fondoemprender.com',score:87,
+   tags:['Capital Semilla','Startup','Financiación'],skills:['Gestión empresarial','Finanzas','Innovación'],
+   featured:true,days:35},
+  {id:'pasantias-bancolombia',title:'Pasantías Bancolombia',org:'Bancolombia',cat:'Trabajo',
+   desc:'Prácticas profesionales para estudiantes universitarios de últimos semestres en áreas de tecnología, finanzas, marketing digital y transformación digital. Posibilidad de vinculación laboral al finalizar.',
+   req:['Estar en últimos semestres universitarios','Promedio superior a 3.8','Disponibilidad de 6 meses','Inglés básico-intermedio','Habilidades digitales básicas'],
+   deadline:'2024-07-30',link:'https://www.bancolombia.com/empleo',score:95,
+   tags:['Prácticas','Finanzas','Tecnología'],skills:['Análisis de datos','Trabajo en equipo','Comunicación'],
+   featured:true,days:8},
+  {id:'colfuturo',title:'Beca Colfuturo – Posgrado en el Exterior',org:'Colfuturo',cat:'Educación',
+   desc:'Apoya a colombianos sobresalientes para realizar estudios de maestría o doctorado en universidades de primer nivel mundial. El crédito beca puede condonarse hasta en un 100% si el beneficiario regresa a Colombia.',
+   req:['Ser colombiano','Carta de admisión a universidad extranjera','Título universitario con promedio ≥ 4.0','Prueba de inglés u otro idioma requerido','Experiencia laboral de al menos 1 año'],
+   deadline:'2024-10-15',link:'https://www.colfuturo.org',score:78,
+   tags:['Posgrado','Internacional','Crédito-Beca'],skills:['Investigación','Idiomas','Liderazgo'],
+   featured:false,days:80},
+  {id:'appsco',title:'Acelerador Apps.co – MinTIC',org:'MinTIC Colombia',cat:'Emprendimiento',
+   desc:'Programa del Ministerio de TIC que apoya emprendimientos digitales con formación, mentoría especializada, financiación y conexión con el ecosistema tecnológico nacional.',
+   req:['Idea o startup en etapa inicial','Integrante técnico en el equipo','Pitch de 5 minutos','Propuesta con impacto en Colombia'],
+   deadline:'2024-08-20',link:'https://www.appsco.co',score:83,
+   tags:['Digital','Mentoría','MinTIC'],skills:['Tecnología','Pitch','Innovación digital'],
+   featured:false,days:23},
+  {id:'ecopetrol',title:'Programa Jóvenes Talento – Ecopetrol',org:'Ecopetrol',cat:'Trabajo',
+   desc:'Prácticas en sostenibilidad energética, transformación digital y operaciones en una de las empresas más importantes de Colombia. Incluye auxilio económico, seguro médico y certificado al finalizar.',
+   req:['Carrera afín al sector energético','Promedio igual o superior a 3.7','Disponibilidad tiempo completo por 6 meses','No haber realizado prácticas en Ecopetrol antes'],
+   deadline:'2024-07-25',link:'https://www.ecopetrol.com.co',score:89,
+   tags:['Energía','Ingeniería','Prácticas'],skills:['Análisis técnico','Sostenibilidad','Trabajo en equipo'],
+   featured:false,days:4},
+  {id:'icetex',title:'Beca ICETEX – Talentos Regionales',org:'ICETEX',cat:'Educación',
+   desc:'Becas para jóvenes de regiones apartadas que quieran estudiar en universidades acreditadas en Colombia. Cubre matrícula, sostenimiento y materiales.',
+   req:['Ser de municipio priorizado','Puntaje SABER 11 mayor a 300','Estrato 1, 2 o 3','No tener título universitario previo','Carta de aceptación en universidad acreditada'],
+   deadline:'2024-09-30',link:'https://www.icetex.gov.co',score:74,
+   tags:['Regiones','Pregrado','Sostenimiento'],skills:['Disciplina','Adaptación','Resiliencia'],
+   featured:false,days:64},
+  {id:'bavaria',title:'Reto Emprendimiento Bavaria – Sostenibilidad',org:'Bavaria S.A.',cat:'Emprendimiento',
+   desc:'Reto anual enfocado en soluciones sostenibles para manejo de residuos, agua y cadenas de suministro locales. Los tres mejores proyectos recibirán mentoría y financiamiento semilla.',
+   req:['Equipo de 2 a 5 personas','Solución con impacto ambiental medible','Prototipo o MVP funcional','Pitch deck en español','Mayores de 18 años'],
+   deadline:'2024-08-31',link:'https://www.bavaria.co',score:81,
+   tags:['Sostenibilidad','Reto','Premio'],skills:['Innovación','Sostenibilidad','Presentaciones'],
+   featured:false,days:34},
+];
+
+const PODCASTS = [
+  {title:'Cómo crear una hoja de vida atractiva',desc:'Aprende a estructurar tu experiencia, resaltar logros con números y adaptar tu CV para cada oferta. Consejos de reclutadores reales de empresas colombianas.',skills:['Comunicación escrita','Personal branding','Autoconocimiento'],cat:'Trabajo',dur:'38 min'},
+  {title:'Cómo prepararte para una entrevista',desc:'Técnicas STAR para responder preguntas de comportamiento, cómo investigar la empresa antes y errores comunes que cometen los candidatos. Tu guía definitiva.',skills:['Comunicación oral','Inteligencia emocional','Investigación'],cat:'Trabajo',dur:'45 min'},
+  {title:'Liderazgo para emprendedores jóvenes',desc:'Mentalidad de crecimiento, gestión de equipos tempranos, toma de decisiones bajo incertidumbre y cómo desarrollar autoridad sin perder la autenticidad.',skills:['Liderazgo','Resiliencia','Gestión de equipos'],cat:'Emprendimiento',dur:'52 min'},
+  {title:'Guía para aplicar a becas internacionales',desc:'Todo lo que necesitas para postularte con éxito al exterior: statement of purpose, cartas de recomendación, TOEFL/IELTS y manejo de tiempos de cada proceso.',skills:['Escritura académica','Inglés','Planificación'],cat:'Educación',dur:'41 min'},
+];
+
+/* ── STATE ── */
+let currentCat = 'Todas';
+let currentSort = 'score';
+let selectedFormCat = '';
+
+/* ── UTILS ── */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+function catClass(c){ return c==='Educación'?'edu':c==='Emprendimiento'?'emp':'tra'; }
+function matchColor(s){ return s>=90?'#2ECC71':s>=75?'#E67E22':'#E74C3C'; }
+
+function matchRingSVG(score){
+  const r=18, circ=+(2*Math.PI*r).toFixed(1), offset=+(circ-(score/100)*circ).toFixed(1), col=matchColor(score);
+  return `<div class="match-ring-wrap">
+    <svg width="52" height="52" viewBox="0 0 44 44" style="transform:rotate(-90deg)">
+      <circle cx="22" cy="22" r="${r}" fill="none" stroke="#F4F6F7" stroke-width="4"/>
+      <circle cx="22" cy="22" r="${r}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round"
+        stroke-dasharray="${circ}" stroke-dashoffset="${offset}" style="transition:stroke-dashoffset 1s"/>
+      <text x="22" y="22" text-anchor="middle" dominant-baseline="central"
+        fill="${col}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:8px;
+        transform:rotate(90deg);transform-origin:22px 22px">${score}%</text>
+    </svg>
+    <div class="match-lbl">Match</div>
+  </div>`;
+}
+
+function oppCardHTML(o){
+  const urg = o.days <= 7;
+  return `<div class="opp-card" onclick="showDetail('${o.id}')">
+    <div class="opp-top">
+      <div class="opp-left">
+        <div class="badges">
+          <span class="badge ${catClass(o.cat)}">${o.cat}</span>
+          ${urg?`<span class="badge urg">🕐 ¡Urgente!</span>`:''}
+        </div>
+        <div class="opp-title">${o.title}</div>
+      </div>
+      ${matchRingSVG(o.score)}
+    </div>
+    <div class="opp-org">🏢 ${o.org}</div>
+    <div class="opp-desc">${o.desc}</div>
+    <div class="opp-tags">${o.tags.slice(0,3).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    <div class="opp-footer">
+      <div class="opp-date ${urg?'urg':''}">
+        📅 ${urg
+          ? `${o.days} día${o.days!==1?'s':''} restante${o.days!==1?'s':''}`
+          : 'Vence: '+new Date(o.deadline).toLocaleDateString('es-CO',{day:'numeric',month:'short',year:'numeric'})}
+      </div>
+      <div class="ver-btn">Ver Detalles →</div>
+    </div>
+  </div>`;
+}
+
+/* ── HOME RENDER ── */
+function renderHome(){
+  const featured = OPPS.filter(o=>o.featured);
+  document.getElementById('grid-featured').innerHTML = featured.map(oppCardHTML).join('');
+  const expiring = [...OPPS].sort((a,b)=>a.days-b.days).slice(0,3);
+  document.getElementById('grid-expiring').innerHTML = expiring.map(oppCardHTML).join('');
+  // cat counts
+  ['Educación','Emprendimiento','Trabajo'].forEach(cat=>{
+    const n = OPPS.filter(o=>o.cat===cat).length;
+    const key = cat==='Educación'?'edu':cat==='Emprendimiento'?'emp':'tra';
+    const el = document.getElementById('cat-count-'+key);
+    if(el) el.textContent = n+' oportunidad'+(n!==1?'es':'');
+  });
+}
+
+/* ── BUSCAR ── */
+function renderBuscar(){
+  const q = (document.getElementById('search-input').value||'').toLowerCase().trim();
+  const clearBtn = document.getElementById('clear-btn');
+  if(clearBtn) clearBtn.style.display = q ? 'block' : 'none';
+
+  let list = OPPS.filter(o=>{
+    if(currentCat!=='Todas' && o.cat!==currentCat) return false;
+    if(q && !o.title.toLowerCase().includes(q) && !o.org.toLowerCase().includes(q)
+       && !o.tags.some(t=>t.toLowerCase().includes(q))
+       && !o.skills.some(s=>s.toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  if(currentSort==='score') list.sort((a,b)=>b.score-a.score);
+  else if(currentSort==='deadline') list.sort((a,b)=>a.days-b.days);
+
+  const grid = document.getElementById('grid-buscar');
+  const empty = document.getElementById('empty-state');
+  if(list.length===0){
+    grid.innerHTML=''; grid.style.display='none'; empty.style.display='block';
+  } else {
+    grid.innerHTML = list.map(oppCardHTML).join('');
+    grid.style.display='grid'; empty.style.display='none';
+  }
+
+  const info = document.getElementById('result-info');
+  info.innerHTML = `<strong>${list.length}</strong> oportunidad${list.length!==1?'es':''} encontrada${list.length!==1?'s':''}${currentCat!=='Todas'?' en <strong>'+currentCat+'</strong>':''}`;
+}
+
+function filterCat(cat, el){
+  currentCat = cat;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderBuscar();
+}
+
+function filterAndGo(cat){
+  currentCat = cat;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  const map = {'Educación':'tab-edu','Emprendimiento':'tab-emp','Trabajo':'tab-tra'};
+  const el = document.getElementById(map[cat]);
+  if(el) el.classList.add('active');
+  showPage('buscar');
+  renderBuscar();
+}
+
+function cycleSort(){
+  currentSort = currentSort==='score' ? 'deadline' : 'score';
+  document.getElementById('sort-label').textContent = currentSort==='score' ? 'Mayor Match' : 'Próximos a Vencer';
+  const btn = document.getElementById('sort-btn');
+  btn.classList.toggle('active-sort', currentSort==='deadline');
+  renderBuscar();
+}
+
+function clearSearch(){
+  document.getElementById('search-input').value='';
+  renderBuscar();
+}
+
+function resetFilters(){
+  currentCat='Todas'; currentSort='score';
+  document.getElementById('search-input').value='';
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-todas').classList.add('active');
+  renderBuscar();
+}
+
+/* ── DETALLE ── */
+function showDetail(id){
+  const o = OPPS.find(x=>x.id===id);
+  if(!o) return;
+  const pod = PODCASTS.find(p=>p.cat===o.cat) || PODCASTS[0];
+  const urg = o.days <= 7;
+  const rel = OPPS.filter(x=>x.cat===o.cat && x.id!==id).slice(0,2);
+
+  document.getElementById('detalle-content').innerHTML = `
+  <div style="min-width:0">
+    <div class="detail-card">
+      <div class="badges" style="margin-bottom:12px">
+        <span class="badge ${catClass(o.cat)}">${o.cat}</span>
+        ${urg?`<span class="badge urg">🕐 ¡Solo ${o.days} día${o.days!==1?'s':''} restante${o.days!==1?'s':''}!</span>`:''}
+      </div>
+      <h1 style="font-size:24px;font-weight:800;line-height:1.3;margin-bottom:12px">${o.title}</h1>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--gris-medio)">
+        <span>🏢 ${o.org}</span>
+        <span style="${urg?'color:#E74C3C;font-weight:600':''}">📅 Vence: ${new Date(o.deadline).toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'})}</span>
+      </div>
+    </div>
+
+    <div class="detail-card">
+      <h2 style="font-size:16px;font-weight:700;margin-bottom:12px">Descripción</h2>
+      <p style="font-size:13px;color:#555;line-height:1.8">${o.desc}</p>
+    </div>
+
+    <div class="detail-card">
+      <h2 style="font-size:16px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px">✅ Requisitos</h2>
+      <ul class="req-list">${o.req.map(r=>`<li class="req-item"><div class="req-dot"></div><span>${r}</span></li>`).join('')}</ul>
+    </div>
+
+    <div class="detail-card">
+      <h2 style="font-size:16px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px">🏷 Habilidades que desarrollarás</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">${o.skills.map(s=>`<span class="skill-chip">${s}</span>`).join('')}</div>
+    </div>
+
+    <div class="podcast-card">
+      <div class="podcast-eyebrow"><span style="font-size:18px">🎧</span><span>El Eco del Talento</span></div>
+      <div class="podcast-title-main">Prepárate con este episodio</div>
+      <div class="podcast-ep-title">${pod.title}</div>
+      <div class="podcast-desc">${pod.desc}</div>
+      <div class="podcast-player">
+        <div class="play-btn">▶</div>
+        <div class="progress-wrap">
+          <div class="progress-track"><div class="progress-fill"></div></div>
+          <div class="progress-times"><span>7:23</span><span>${pod.dur}</span></div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:#bdc3c7;margin-bottom:8px;font-family:'Poppins',sans-serif;font-weight:600">Habilidades que desarrollarás:</div>
+      <div class="podcast-skills-wrap">${pod.skills.map(s=>`<span class="podcast-skill">${s}</span>`).join('')}</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="sidebar-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <div>
+          <p style="font-size:11px;color:#aaa;margin-bottom:3px">Tu compatibilidad</p>
+          <p style="font-family:'Poppins',sans-serif;font-weight:700;font-size:13px">con esta oportunidad</p>
+        </div>
+        ${matchRingSVG(o.score)}
+      </div>
+      ${urg?`<div class="urgent-alert">🕐 ¡Quedan ${o.days} día${o.days!==1?'s':''} para aplicar!</div>`:''}
+      <a href="${o.link}" target="_blank" rel="noopener" class="btn-primary" style="width:100%;justify-content:center;padding:14px;font-size:14px;margin-bottom:10px;display:flex">
+        ⚡ Postularme Ahora
+      </a>
+      <div style="text-align:center;font-size:12px;color:#aaa;cursor:pointer">
+        <a href="${o.link}" target="_blank" rel="noopener" style="color:#aaa;display:inline-flex;align-items:center;gap:4px">🔗 Enlace oficial</a>
+      </div>
+      <div style="border-top:1px solid #f0f0f0;margin-top:16px;padding-top:14px">
+        <p style="font-family:'Poppins',sans-serif;font-weight:700;font-size:12px;margin-bottom:8px">Etiquetas</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">${o.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      </div>
+      ${rel.length?`
+      <div style="border-top:1px solid #f0f0f0;margin-top:16px;padding-top:14px">
+        <p style="font-family:'Poppins',sans-serif;font-weight:700;font-size:12px;margin-bottom:12px">Oportunidades similares</p>
+        ${rel.map(r=>`
+        <div onclick="showDetail('${r.id}')" style="padding:10px;border-radius:12px;cursor:pointer;transition:background .2s;margin-bottom:4px"
+          onmouseenter="this.style.background='var(--gris-claro)'" onmouseleave="this.style.background='transparent'">
+          <p style="font-family:'Poppins',sans-serif;font-weight:600;font-size:12px;color:var(--gris-oscuro);line-height:1.4">${r.title}</p>
+          <p style="font-size:11px;color:#aaa;margin:3px 0">${r.org}</p>
+          <div style="display:flex;justify-content:space-between">
+            <span style="font-family:'Poppins',sans-serif;font-size:11px;color:var(--verde);font-weight:700">${r.score}% Match</span>
+            <span style="font-size:11px;color:#aaa">${r.days}d</span>
+          </div>
+        </div>`).join('')}
+      </div>`:''}
+    </div>
+  </div>`;
+
+  showPage('detalle');
+}
+
+/* ── FORM ── */
+function selCat(c){
+  selectedFormCat = c;
+  ['cb-edu','cb-emp','cb-tra'].forEach(id=>document.getElementById(id).classList.remove('selected'));
+  const map={'Educación':'cb-edu','Emprendimiento':'cb-emp','Trabajo':'cb-tra'};
+  if(map[c]) document.getElementById(map[c]).classList.add('selected');
+}
+
+function submitForm(){
+  const nombre = document.getElementById('f-nombre').value.trim();
+  const org    = document.getElementById('f-org').value.trim();
+  const desc   = document.getElementById('f-desc').value.trim();
+  const link   = document.getElementById('f-link').value.trim();
+  const fecha  = document.getElementById('f-fecha').value;
+  const errEl  = document.getElementById('form-error');
+
+  let err = '';
+  if(!nombre) err = 'El nombre de la oportunidad es obligatorio.';
+  else if(!org) err = 'El nombre de la organización es obligatorio.';
+  else if(!selectedFormCat) err = 'Selecciona una categoría.';
+  else if(desc.length < 30) err = 'La descripción debe tener al menos 30 caracteres.';
+  else if(!link.startsWith('http')) err = 'Ingresa un enlace válido (debe comenzar con https://...).';
+  else if(!fecha) err = 'La fecha límite es obligatoria.';
+
+  if(err){ errEl.style.display='block'; errEl.textContent=err; return; }
+  errEl.style.display='none';
+
+  document.getElementById('form-container').innerHTML = `
+    <div class="success-wrap">
+      <div class="success-icon">✅</div>
+      <div class="success-title">¡Gracias por compartir una oportunidad!</div>
+      <p class="success-sub">La oportunidad <strong>"${nombre}"</strong> fue recibida con éxito.</p>
+      <p class="success-note">Nuestro equipo la revisará y estará disponible pronto en la plataforma. ¡Gracias por ayudar a otros jóvenes a hacer match con su futuro! 💚</p>
+      <div class="success-btns">
+        <button class="btn-primary" onclick="resetForm()">➕ Compartir otra</button>
+        <button class="btn-secondary" onclick="showPage('buscar')">🔍 Ver oportunidades</button>
+      </div>
+    </div>`;
+}
+
+function resetForm(){
+  selectedFormCat = '';
+  document.getElementById('form-container').innerHTML = `
+    <div class="form-group"><label class="form-label">Nombre de la oportunidad *</label><input type="text" class="form-input" id="f-nombre" placeholder="Ej: Beca Full-Stack SENA 2024"></div>
+    <div class="form-group"><label class="form-label">Organización *</label><input type="text" class="form-input" id="f-org" placeholder="Ej: SENA, MinTIC, Bancolombia..."></div>
+    <div class="form-group"><label class="form-label">Categoría *</label>
+      <div class="cat-btns">
+        <button type="button" class="cat-btn-opt" id="cb-edu" onclick="selCat('Educación')"><span class="cat-emoji">📚</span>Educación</button>
+        <button type="button" class="cat-btn-opt" id="cb-emp" onclick="selCat('Emprendimiento')"><span class="cat-emoji">💡</span>Emprendimiento</button>
+        <button type="button" class="cat-btn-opt" id="cb-tra" onclick="selCat('Trabajo')"><span class="cat-emoji">💼</span>Trabajo</button>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Descripción *</label><textarea class="form-textarea" id="f-desc" placeholder="Describe de qué trata la oportunidad..."></textarea></div>
+    <div class="form-2col">
+      <div class="form-group"><label class="form-label">Enlace oficial *</label><input type="url" class="form-input" id="f-link" placeholder="https://..."></div>
+      <div class="form-group"><label class="form-label">Fecha límite *</label><input type="date" class="form-input" id="f-fecha"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Habilidades recomendadas <span style="color:#aaa;font-weight:400">(opcional)</span></label><input type="text" class="form-input" id="f-skills" placeholder="Ej: Liderazgo, Excel, Inglés..."><p style="margin-top:5px;font-size:11px;color:#aaa">Separa las habilidades con comas</p></div>
+    <p class="form-error" id="form-error"></p>
+    <button class="btn-primary" onclick="submitForm()" style="width:100%;justify-content:center;padding:14px;font-size:15px">📤 Compartir Oportunidad</button>
+    <p style="text-align:center;font-size:11px;color:#aaa;margin-top:14px">Al compartir, confirmas que la información es verídica. Nuestro equipo la revisará antes de publicarla.</p>`;
+}
+
+/* ── PAGE ROUTER ── */
+function showPage(p){
+  document.querySelectorAll('.page').forEach(pg=>pg.classList.remove('active'));
+  const pg = document.getElementById('page-'+p);
+  if(pg){ pg.classList.add('active'); }
+
+  ['nav-home','nav-buscar','nav-compartir'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.classList.remove('active');
+  });
+  const map={home:'nav-home',buscar:'nav-buscar',detalle:'nav-buscar',compartir:'nav-compartir'};
+  if(map[p]){ const el=document.getElementById(map[p]); if(el) el.classList.add('active'); }
+
+  if(p==='buscar') renderBuscar();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ── MOBILE MENU ── */
+function toggleMenu(){
+  document.getElementById('mobile-nav').classList.toggle('open');
+}
+
+/* ── INIT ── */
+renderHome();
+renderBuscar();
+</script>
+</body>
+</html>
